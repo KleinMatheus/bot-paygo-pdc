@@ -79,13 +79,12 @@ def Estabelecimento(navegador, get_ini):
     time.sleep(3)
 
 def Adquirente(navegador, get_ini):
-    adquirentes = get_ini("dados", "Adquirente").split(",")  # Suporte a múltiplas adquirentes separadas por vírgula
+    adquirentes = get_ini("dados", "Adquirente").split(",")  # Suporte a múltiplas adquirentes
     for adquirente in adquirentes:
         adquirente = adquirente.strip()
 
         match adquirente:
             case "Rede":
-                # Seleciona a adquirente Rede
                 navegador.find_element(
                     By.XPATH,
                     "//img[contains(@src, 'rede_color.png') and contains(@class, 'image_adquirentes_opacity')]",
@@ -94,11 +93,10 @@ def Adquirente(navegador, get_ini):
 
                 linha = navegador.find_element(By.XPATH, "//tr[@role='row' and contains(., 'REDE')]")
                 inputs = linha.find_elements(By.XPATH, ".//input")
-                inputs[0].send_keys(get_ini("dados", "Logico"))
+                inputs[0].send_keys(get_ini("dados", f"{adquirente}_Logico"))
                 time.sleep(3)
 
             case "Stone":
-                # Seleciona a adquirente Stone
                 navegador.find_element(
                     By.XPATH,
                     "//img[contains(@src, 'stone_color.png') and contains(@class, 'image_adquirentes_opacity')]",
@@ -107,12 +105,11 @@ def Adquirente(navegador, get_ini):
 
                 linha = navegador.find_element(By.XPATH, "//tr[@role='row' and contains(., 'STONE')]")
                 inputs = linha.find_elements(By.XPATH, ".//input")
-                inputs[0].send_keys(get_ini("dados", "Afiliacao"))
-                inputs[1].send_keys(get_ini("dados", "Logico"))
+                inputs[0].send_keys(get_ini("dados", f"{adquirente}_Afiliacao"))
+                inputs[1].send_keys(get_ini("dados", f"{adquirente}_Logico"))
                 time.sleep(3)
 
             case "Cielo":
-                # Seleciona a adquirente Cielo
                 navegador.find_element(
                     By.XPATH,
                     "//img[contains(@src, 'cielo_color.png') and contains(@class, 'image_adquirentes_opacity')]",
@@ -121,12 +118,11 @@ def Adquirente(navegador, get_ini):
 
                 linha = navegador.find_element(By.XPATH, "//tr[@role='row' and contains(., 'CIELO')]")
                 inputs = linha.find_elements(By.XPATH, ".//input")
-                inputs[0].send_keys(get_ini("dados", "Afiliacao"))
-                inputs[1].send_keys(get_ini("dados", "Logico"))
+                inputs[0].send_keys(get_ini("dados", f"{adquirente}_Afiliacao"))
+                inputs[1].send_keys(get_ini("dados", f"{adquirente}_Logico"))
                 time.sleep(3)
 
             case "Getnet":
-                # Seleciona a adquirente Getnet
                 navegador.find_element(
                     By.XPATH,
                     "//img[contains(@src, 'getnet_color.png') and contains(@class, 'image_adquirentes_opacity')]",
@@ -135,12 +131,11 @@ def Adquirente(navegador, get_ini):
 
                 linha = navegador.find_element(By.XPATH, "//tr[@role='row' and contains(., 'GETNET')]")
                 inputs = linha.find_elements(By.XPATH, ".//input")
-                inputs[0].send_keys(get_ini("dados", "Afiliacao"))
-                inputs[1].send_keys(get_ini("dados", "Logico"))
+                inputs[0].send_keys(get_ini("dados", f"{adquirente}_Afiliacao"))
+                inputs[1].send_keys(get_ini("dados", f"{adquirente}_Logico"))
                 time.sleep(3)
 
             case "Bin":
-                # Seleciona a adquirente Bin
                 navegador.find_element(
                     By.XPATH,
                     "//img[contains(@src, 'bin.png') and contains(@class, 'image_adquirentes_opacity')]"
@@ -149,12 +144,11 @@ def Adquirente(navegador, get_ini):
 
                 linha = navegador.find_element(By.XPATH, "//tr[@role='row' and contains(., 'BIN')]")
                 inputs = linha.find_elements(By.XPATH, ".//input")
-                inputs[0].send_keys(get_ini("dados", "Afiliacao"))
-                inputs[1].send_keys(get_ini("dados", "Logico"))
+                inputs[0].send_keys(get_ini("dados", f"{adquirente}_Afiliacao"))
+                inputs[1].send_keys(get_ini("dados", f"{adquirente}_Logico"))
                 time.sleep(3)
 
             case "Pix C6Bank":
-                # Seleciona Pix C6Bank (não precisa preencher inputs)
                 navegador.find_element(
                     By.XPATH,
                     "//img[contains(@src, 'pix-c6bank.png') and contains(@class, 'image_adquirentes_opacity')]",
@@ -162,7 +156,6 @@ def Adquirente(navegador, get_ini):
                 time.sleep(3)
 
             case "PagSeguro":
-                # Seleciona PagSeguro e preenche um campo
                 navegador.find_element(By.XPATH, "//*[@id='btn_outras_afiliacoes']").click()
                 time.sleep(3)
 
@@ -174,11 +167,10 @@ def Adquirente(navegador, get_ini):
 
                 linha = navegador.find_element(By.XPATH, "//tr[@role='row' and contains(., 'PAGSEGURO')]")
                 inputs = linha.find_elements(By.XPATH, ".//input")
-                inputs[0].send_keys(get_ini("dados", "Logico"))
+                inputs[0].send_keys(get_ini("dados", f"{adquirente}_Logico"))
                 time.sleep(3)
 
             case "SafraPay":
-                # Seleciona SafraPay
                 navegador.find_element(By.XPATH, "//*[@id='btn_outras_afiliacoes']").click()
                 time.sleep(3)
 
@@ -190,12 +182,11 @@ def Adquirente(navegador, get_ini):
 
                 linha = navegador.find_element(By.XPATH, "//tr[@role='row' and contains(., 'SAFRAPAY')]")
                 inputs = linha.find_elements(By.XPATH, ".//input")
-                inputs[0].send_keys(get_ini("dados", "Afiliacao"))
-                inputs[1].send_keys(get_ini("dados", "Logico"))
+                inputs[0].send_keys(get_ini("dados", f"{adquirente}_Afiliacao"))
+                inputs[1].send_keys(get_ini("dados", f"{adquirente}_Logico"))
                 time.sleep(3)
 
             case "Vero":
-                # Seleciona Vero
                 navegador.find_element(By.XPATH, "//*[@id='btn_outras_afiliacoes']").click()
                 time.sleep(3)
 
@@ -207,11 +198,10 @@ def Adquirente(navegador, get_ini):
 
                 linha = navegador.find_element(By.XPATH, "//tr[@role='row' and contains(., 'VERO')]")
                 inputs = linha.find_elements(By.XPATH, ".//input")
-                inputs[0].send_keys(get_ini("dados", "Logico"))
+                inputs[0].send_keys(get_ini("dados", f"{adquirente}_Logico"))
                 time.sleep(3)
 
             case "Pix Sicoob":
-                # Seleciona Pix Sicoob e preenche dropdown + 2 campos
                 navegador.find_element(By.XPATH, "//*[@id='btn_outras_afiliacoes']").click()
                 time.sleep(3)
 
@@ -237,8 +227,8 @@ def Adquirente(navegador, get_ini):
                 ).send_keys(get_ini("dados", "ChavePix"))
                 time.sleep(3)
 
+
             case "Sipag":
-                # Seleciona Sipag
                 navegador.find_element(By.XPATH, "//*[@id='btn_outras_afiliacoes']").click()
                 time.sleep(3)
 
@@ -250,8 +240,8 @@ def Adquirente(navegador, get_ini):
 
                 linha = navegador.find_element(By.XPATH, "//tr[@role='row' and contains(., 'SIPAG')]")
                 inputs = linha.find_elements(By.XPATH, ".//input")
-                inputs[0].send_keys(get_ini("dados", "Afiliacao"))
-                inputs[1].send_keys(get_ini("dados", "Logico"))
+                inputs[0].send_keys(get_ini("dados", f"{adquirente}_Afiliacao"))
+                inputs[1].send_keys(get_ini("dados", f"{adquirente}_Logico"))
                 time.sleep(3)
 
             case _:
