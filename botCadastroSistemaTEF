@@ -1,4 +1,5 @@
 from selenium.webdriver.common.by import By
+from selenium.webdriver.common.keys import Keys
 from util import *
 from resources import *
 import os, time
@@ -17,28 +18,88 @@ navegador.find_element(By.XPATH, "//input[@name='O1AA']").send_keys(
 )
 time.sleep(3)
 
-# navegador.find_element(By.XPATH, "//span[@id='O196_id-btnEl']").click()
-# time.sleep(3)
-
-# navegador.find_element(By.XPATH, "//*[@id='O246_id-inputEl']").send_keys(get_ini("cadastro_tef", "CNPJ"))
-# time.sleep(2)
-
-# navegador.find_element(By.XPATH, "//*[@id='O2AC_id-inputEl']").send_keys(get_ini("cadastro_tef", "NomeCliente"))
-# time.sleep(2)
-
-# navegador.find_element(By.XPATH, "//*[@id='O2B4_id-inputEl']").send_keys(get_ini("cadastro_tef", "EmailCliente"))
-# time.sleep(2)
-
-# navegador.find_element(By.XPATH, "//*[@id='O2BC_id-inputEl']").send_keys(get_ini("cadastro_tef", "CelularCliente"))
-# time.sleep(2)
-
-# navegador.find_element(By.XPATH, "//*[@id='O21A_id-btnEl']").click()
-# time.sleep(3)
-
-navegador.find_element(By.XPATH, "//*[@id='O1A2_id-btnEl']").click()
+# Cadastro de cliente
+navegador.find_element(By.XPATH, "//a//span[text() = 'Novo']").click()
 time.sleep(3)
 
-navegador.find_element(
-    By.XPATH, "//a[@title='Clique para incluir uma nova Aplicação']"
-).click()
+navegador.find_element(By.XPATH, "//input[@tabindex=142]").send_keys(
+    get_ini("cadastro_tef", "CNPJ")
+)
+time.sleep(2)
+
+navegador.find_element(By.XPATH, "//input[@tabindex=145]").send_keys(
+    get_ini("cadastro_tef", "Fantasia")
+)
+time.sleep(2)
+
+navegador.find_element(By.XPATH, "//input[@tabindex=154]").send_keys(
+    get_ini("cadastro_tef", "NomeCliente")
+)
+time.sleep(2)
+
+navegador.find_element(By.XPATH, "//input[@tabindex=156]").send_keys(
+    get_ini("cadastro_tef", "EmailCliente")
+)
+time.sleep(2)
+
+navegador.find_element(By.XPATH, "//input[@tabindex=157]").send_keys(
+    get_ini("cadastro_tef", "CelularCliente")
+)
+time.sleep(2)
+
+navegador.find_element(By.XPATH, "//a//span[text() = 'Salvar']").click()
+time.sleep(3)
+
+# Cadastro de Adquirentes
+
+navegador.find_element(By.XPATH, "//a//span[text() = 'Afiliações']").click()
+time.sleep(3)
+
+adquirentes = get_ini("cadastro_tef", "Adquirente").split(",")
+
+for adquirente in adquirentes:
+    adquirente = adquirente.strip()
+
+    navegador.find_element(
+        By.XPATH, "//a[@title='Clique para incluir uma nova Aplicação']"
+    ).click()
+
+    campo_adquirente = navegador.find_element(By.XPATH, "//input[@tabindex='143']")
+    campo_adquirente.send_keys(adquirente)
+    campo_adquirente.send_keys(Keys.TAB)
+
+    navegador.find_element(By.XPATH, "//input[@tabindex='141']").send_keys(
+        get_ini("cadastro_tef", "Afiliacao")
+    )
+    navegador.find_element(By.XPATH, "//input[@tabindex='142']").send_keys(
+        get_ini("cadastro_tef", "Logico")
+    )
+
+    navegador.find_element(By.XPATH, "//a//span[text() = 'Salvar']").click()
+
+# Cadastro de Aplicações
+
+navegador.find_element(By.XPATH, "//a//span[text() = 'Aplicações Contratadas']").click()
+time.sleep(3)
+
+navegador.find_element(By.XPATH, "//a[@tabindex=145]//span[text() = 'Novo']").click()
+time.sleep(3)
+
+CNPJ_SH = navegador.find_element(By.XPATH, "//input[@tabindex=139]")
+CNPJ_SH.send_keys(get_ini("cadastro_tef", "CNPJ_SH"))
+CNPJ_SH.send_keys(Keys.TAB)
+time.sleep(3)
+
+aplicacao = navegador.find_element(By.XPATH, "//input[@tabindex=141]")
+aplicacao.send_keys(Keys.ARROW_DOWN, Keys.ENTER)
+time.sleep(3)
+
+QuantidadePDC = navegador.find_element(By.XPATH, "//input[@tabindex=142]")
+QuantidadePDC.clear()
+QuantidadePDC.send_keys(get_ini("cadastro_tef", "QuantidadePDC"))
+time.sleep(3)
+
+navegador.find_element(By.XPATH, "//input[@tabindex=143]").send_keys(
+    get_ini("cadastro_tef", "Id_pedido")
+)
 time.sleep(3)
