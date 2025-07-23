@@ -47,7 +47,7 @@ navegador.find_element(By.XPATH, "//input[@tabindex=157]").send_keys(
 )
 time.sleep(2)
 
-navegador.find_element(By.XPATH, "//a//span[text() = 'Salvar']").click()
+navegador.find_element(By.XPATH, "//a[@tabindex=140]").click()
 time.sleep(3)
 
 # Cadastro de Adquirentes
@@ -63,19 +63,30 @@ for adquirente in adquirentes:
     navegador.find_element(
         By.XPATH, "//a[@title='Clique para incluir uma nova Aplicação']"
     ).click()
+    time.sleep(3)
 
     campo_adquirente = navegador.find_element(By.XPATH, "//input[@tabindex='143']")
     campo_adquirente.send_keys(adquirente)
+    time.sleep(1)
     campo_adquirente.send_keys(Keys.TAB)
 
     navegador.find_element(By.XPATH, "//input[@tabindex='141']").send_keys(
         get_ini("cadastro_tef", "Afiliacao")
     )
+    time.sleep(1)
     navegador.find_element(By.XPATH, "//input[@tabindex='142']").send_keys(
         get_ini("cadastro_tef", "Logico")
     )
+    time.sleep(1)
 
-    navegador.find_element(By.XPATH, "//a//span[text() = 'Salvar']").click()
+    navegador.find_element(By.XPATH, "//a[@tabindex=146]").click()
+    time.sleep(3)
+
+    navegador.find_element(By.XPATH, "//a[@tabindex=0 and @role='button']//span[text()='Sim']").click()
+    time.sleep(3)
+
+navegador.find_element(By.XPATH, "//a[@tabindex=145 and @role='button']").click()
+time.sleep(3)
 
 # Cadastro de Aplicações
 

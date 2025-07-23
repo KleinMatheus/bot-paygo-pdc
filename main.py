@@ -12,7 +12,7 @@ def menu():
 
 def executar_bot(escolha):
     if escolha == "1":
-        os.system("python botCadastroSistemaTEF")
+        os.system("python botCadastroSistemaTEF.py")
     elif escolha == "2":
         os.system("python botCancelamentoIntegral.py")
     elif escolha == "3":
