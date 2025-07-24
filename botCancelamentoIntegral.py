@@ -77,7 +77,7 @@ def Aprovado(navegador):
     time.sleep(3)
 
     OpcaoMotivo = navegador.find_element(
-        By.XPATH, "//select[@id='ID_MotivoCancelamento']/option[text()='Desconhecido']"
+        By.XPATH, f"//select[@id='ID_MotivoCancelamento']/option[text()='{get_ini('dados', 'MotivoCancelamento')}']"
     )
     OpcaoMotivo.click()
     time.sleep(3)
