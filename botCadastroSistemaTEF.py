@@ -1,5 +1,6 @@
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
+from selenium.webdriver.common.action_chains import ActionChains
 from util import *
 from resources import *
 import os, time
@@ -122,9 +123,45 @@ time.sleep(3)
 PDCs = get_ini("cadastro_tef", "PDC").split(",")
 for pdc in PDCs:
     pdc = pdc.strip()
-    navegador.find_element(By.XPATH, "//div[@role='alertdialog']//input").send_keys(pdc)
+    PDC=navegador.find_element(By.XPATH, "//div[@role='alertdialog']//input")
+    PDC.clear()
+    time.sleep(1)
+    PDC.send_keys(pdc)
     time.sleep(3)
 
     navegador.find_element(By.XPATH, "//a[@tabindex=0]//span[text()='OK']").click()
     time.sleep(3)
     
+navegador.find_element(By.XPATH, "//a[@tabindex=150]").click()
+time.sleep(3)
+
+# Cadastro de PDCs
+
+navegador.find_element(By.XPATH, "//a//span[text() = 'Pedidos PDC']").click()
+time.sleep(3)
+
+elemento_pedido = navegador.find_element(
+    By.XPATH, f"//td//div[text()='{get_ini('cadastro_tef', 'Id_pedido')}']"
+)
+ActionChains(navegador).double_click(elemento_pedido).perform()
+time.sleep(1)
+
+elemento_pdc = navegador.find_element(
+    By.XPATH, f"//td//div[text()='{get_ini('cadastro_tef', 'PDC')}']"
+)
+ActionChains(navegador).double_click(elemento_pdc).perform()
+time.sleep(1)
+
+Status=navegador.find_element(By.XPATH, "//input[@tabindex=145]")
+Status.clear()
+time.sleep(1)
+Status.send_keys(
+    get_ini("cadastro_tef", "Status_PDC")
+)
+time.sleep(3)
+Status.send_keys(Keys.TAB)
+time.sleep(3)
+
+navegador.find_element(By.XPATH, "//a[@tabindex=169]").click()
+time.sleep(3)
+
