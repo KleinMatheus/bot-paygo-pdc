@@ -152,22 +152,25 @@ elemento_pedido = navegador.find_element(
 ActionChains(navegador).double_click(elemento_pedido).perform()
 time.sleep(1)
 
-elemento_pdc = navegador.find_element(
-    By.XPATH, f"//td//div[text()='{get_ini('cadastro_tef', 'PDC')}']"
-)
-ActionChains(navegador).double_click(elemento_pdc).perform()
-time.sleep(1)
+PDCs_Status = get_ini("cadastro_tef", "PDC").split(",")
 
-Status=navegador.find_element(By.XPATH, "//input[@tabindex=145]")
-Status.clear()
-time.sleep(1)
-Status.send_keys(
-    get_ini("cadastro_tef", "Status_PDC")
-)
-time.sleep(3)
-Status.send_keys(Keys.TAB)
-time.sleep(3)
+for pdc_status in PDCs_Status:
+    pdc_status = pdc_status.strip()
 
-navegador.find_element(By.XPATH, "//a[@tabindex=169]").click()
-time.sleep(3)
+    elemento_pdc = navegador.find_element(
+        By.XPATH, f"//td//div[text()='{pdc_status}']"
+    )
+    ActionChains(navegador).double_click(elemento_pdc).perform()
+    time.sleep(1)
+
+    campo_status = navegador.find_element(By.XPATH, "//input[@tabindex=145]")
+    campo_status.clear()
+    time.sleep(1)
+    campo_status.send_keys(get_ini("cadastro_tef", "Status_PDC"))
+    time.sleep(3)
+    campo_status.send_keys(Keys.TAB)
+    time.sleep(3)
+
+    navegador.find_element(By.XPATH, "//a[@tabindex=169]").click()
+    time.sleep(3)
 
