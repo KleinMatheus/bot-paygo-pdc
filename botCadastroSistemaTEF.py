@@ -115,6 +115,10 @@ navegador.find_element(By.XPATH, "//input[@tabindex=143]").send_keys(
 )
 time.sleep(3)
 
+navegador.find_element(By.XPATH, "//a[@tabindex=152]").click()
+time.sleep(3)
+
+
 PDCs = get_ini("cadastro_tef", "PDC").split(",")
 for pdc in PDCs:
     pdc = pdc.strip()
