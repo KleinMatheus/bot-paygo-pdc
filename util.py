@@ -208,7 +208,7 @@ def Adquirente(navegador, get_ini):
                 time.sleep(3)
 
                 linha = navegador.find_element(
-                    By.XPATH, "//tr[@role='row' and contains(., 'PAGSEGURO')]"
+                    By.XPATH, "//tr[@role='row' and contains(., 'PagSeguro')]"
                 )
                 inputs = linha.find_elements(By.XPATH, ".//input")
                 inputs[0].send_keys(get_ini("dados", f"{adquirente}_Logico"))
