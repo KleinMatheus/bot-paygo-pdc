@@ -20,7 +20,7 @@ navegador.find_element(By.XPATH, "//input[@name='O1AA']").send_keys(
 time.sleep(3)
 
 try:
-    lbl_CNPJ = navegador.find_element(By.XPATH, f"//td//div[text()='{get_ini('cadastro_tef', 'CNPJ')}']")
+    lbl_CNPJ = navegador.find_element(By.XPATH, f"//td//div[text()='{apenas_numeros(get_ini('cadastro_tef', 'CNPJ'))}']")
     if lbl_CNPJ.is_displayed():
         pass
 except Exception as e:

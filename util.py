@@ -1,6 +1,7 @@
 from selenium import webdriver
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import Select
+import re
 from dotenv import load_dotenv
 import os, time
 
@@ -305,3 +306,6 @@ def Adquirente(navegador, get_ini):
                 raise Exception(
                     f"Adquirente '{adquirente}' não reconhecida ou não mapeada!"
                 )
+
+def apenas_numeros(texto):
+    return re.sub(r"\D", "", texto)
