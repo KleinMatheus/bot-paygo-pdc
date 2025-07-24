@@ -19,37 +19,43 @@ navegador.find_element(By.XPATH, "//input[@name='O1AA']").send_keys(
 )
 time.sleep(3)
 
-# Cadastro de cliente
-navegador.find_element(By.XPATH, "//a//span[text() = 'Novo']").click()
-time.sleep(3)
+try:
+    lbl_CNPJ = navegador.find_element(By.XPATH, f"//td//div[text()='{get_ini('cadastro_tef', 'CNPJ')}']")
+    if lbl_CNPJ.is_displayed():
+        pass
+except Exception as e:
+    # Cadastro de cliente
+    navegador.find_element(By.XPATH, "//a//span[text()='Novo']").click()
+    time.sleep(3)
 
-navegador.find_element(By.XPATH, "//input[@tabindex=142]").send_keys(
-    get_ini("cadastro_tef", "CNPJ")
-)
-time.sleep(2)
+    navegador.find_element(By.XPATH, "//input[@tabindex=142]").send_keys(
+        get_ini("cadastro_tef", "CNPJ")
+    )
+    time.sleep(2)
 
-navegador.find_element(By.XPATH, "//input[@tabindex=145]").send_keys(
-    get_ini("cadastro_tef", "Fantasia")
-)
-time.sleep(2)
+    navegador.find_element(By.XPATH, "//input[@tabindex=145]").send_keys(
+        get_ini("cadastro_tef", "Fantasia")
+    )
+    time.sleep(2)
 
-navegador.find_element(By.XPATH, "//input[@tabindex=154]").send_keys(
-    get_ini("cadastro_tef", "NomeCliente")
-)
-time.sleep(2)
+    navegador.find_element(By.XPATH, "//input[@tabindex=154]").send_keys(
+        get_ini("cadastro_tef", "NomeCliente")
+    )
+    time.sleep(2)
 
-navegador.find_element(By.XPATH, "//input[@tabindex=156]").send_keys(
-    get_ini("cadastro_tef", "EmailCliente")
-)
-time.sleep(2)
+    navegador.find_element(By.XPATH, "//input[@tabindex=156]").send_keys(
+        get_ini("cadastro_tef", "EmailCliente")
+    )
+    time.sleep(2)
 
-navegador.find_element(By.XPATH, "//input[@tabindex=157]").send_keys(
-    get_ini("cadastro_tef", "CelularCliente")
-)
-time.sleep(2)
+    navegador.find_element(By.XPATH, "//input[@tabindex=157]").send_keys(
+        get_ini("cadastro_tef", "CelularCliente")
+    )
+    time.sleep(2)
 
-navegador.find_element(By.XPATH, "//a[@tabindex=140]").click()
-time.sleep(3)
+    navegador.find_element(By.XPATH, "//a[@tabindex=140]").click()
+    time.sleep(3)
+
 
 # Cadastro de Adquirentes
 
