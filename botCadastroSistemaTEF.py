@@ -71,11 +71,11 @@ for adquirente in adquirentes:
     campo_adquirente.send_keys(Keys.TAB)
 
     navegador.find_element(By.XPATH, "//input[@tabindex='141']").send_keys(
-        get_ini("cadastro_tef", "Afiliacao")
+        get_ini("cadastro_tef", f"{adquirente}_Afiliacao")
     )
     time.sleep(1)
     navegador.find_element(By.XPATH, "//input[@tabindex='142']").send_keys(
-        get_ini("cadastro_tef", "Logico")
+        get_ini("cadastro_tef", f"{adquirente}_Logico")
     )
     time.sleep(1)
 
@@ -114,3 +114,13 @@ navegador.find_element(By.XPATH, "//input[@tabindex=143]").send_keys(
     get_ini("cadastro_tef", "Id_pedido")
 )
 time.sleep(3)
+
+PDCs = get_ini("cadastro_tef", "PDC").split(",")
+for pdc in PDCs:
+    pdc = pdc.strip()
+    navegador.find_element(By.XPATH, "//div[@role='alertdialog']//input").send_keys(pdc)
+    time.sleep(3)
+
+    navegador.find_element(By.XPATH, "//a[@tabindex=0]//span[text()='OK']").click()
+    time.sleep(3)
+    
