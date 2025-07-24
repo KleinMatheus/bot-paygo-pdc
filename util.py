@@ -64,44 +64,47 @@ def Estabelecimento(navegador, get_ini):
     Apelido = navegador.find_element(By.XPATH, "//*[@id='passo_4_apelido']")
 
     valor_razao = Razao.get_attribute("value")
+    Apelido.clear()
     Apelido.send_keys(valor_razao)
     time.sleep(3)
 
-    navegador.find_element(
-        By.XPATH, "//*[@id='passo_4_adicionar_instalacao_contato_button']"
-    ).click()
-    time.sleep(3)
+    verificar = navegador.find_element(By.XPATH, "//*[@id='passo_4_endereco_entrega_contato']")
+    if verificar.text.strip() == "":
+        navegador.find_element(
+            By.XPATH, "//*[@id='passo_4_adicionar_instalacao_contato_button']"
+        ).click()
+        time.sleep(3)
 
-    navegador.find_element(By.XPATH, "//*[@id='contato_nome']").send_keys(
-        get_ini("dados", "NomeCliente")
-    )
-    time.sleep(3)
+        navegador.find_element(By.XPATH, "//*[@id='contato_nome']").send_keys(
+            get_ini("dados", "NomeCliente")
+        )
+        time.sleep(3)
 
-    navegador.find_element(By.XPATH, "//*[@id='contato_email']").send_keys(
-        get_ini("dados", "EmailCliente")
-    )
-    time.sleep(3)
+        navegador.find_element(By.XPATH, "//*[@id='contato_email']").send_keys(
+            get_ini("dados", "EmailCliente")
+        )
+        time.sleep(3)
 
-    navegador.find_element(By.XPATH, "//*[@id='contato_ddd']").send_keys(
-        get_ini("dados", "DDDCliente")
-    )
-    time.sleep(3)
+        navegador.find_element(By.XPATH, "//*[@id='contato_ddd']").send_keys(
+            get_ini("dados", "DDDCliente")
+        )
+        time.sleep(3)
 
-    navegador.find_element(By.XPATH, "//*[@id='contato_telefone']").send_keys(
-        get_ini("dados", "TelefoneCliente")
-    )
-    time.sleep(3)
+        navegador.find_element(By.XPATH, "//*[@id='contato_telefone']").send_keys(
+            get_ini("dados", "TelefoneCliente")
+        )
+        time.sleep(3)
 
-    navegador.find_element(
-        By.XPATH, "//*[@id='formulario_cadastro_contato']/div/div/div[7]/div/div/button"
-    ).click()
-    time.sleep(5)
+        navegador.find_element(
+            By.XPATH, "//*[@id='formulario_cadastro_contato']/div/div/div[7]/div/div/button"
+        ).click()
+        time.sleep(5)
 
-    navegador.find_element(
-        By.XPATH, "//*[@id='modal-pane-n1']/div/div/div[3]/button"
-    ).click()
-    time.sleep(3)
-
+        navegador.find_element(
+            By.XPATH, "//*[@id='modal-pane-n1']/div/div/div[3]/button"
+        ).click()
+        time.sleep(3)
+ 
 
 def Adquirente(navegador, get_ini):
     adquirentes = get_ini("dados", "Adquirente").split(
