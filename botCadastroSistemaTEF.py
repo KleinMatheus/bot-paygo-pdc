@@ -57,89 +57,89 @@ except Exception as e:
     time.sleep(3)
 
 
-# Cadastro de Adquirentes
+# # Cadastro de Adquirentes
 
-navegador.find_element(By.XPATH, "//a//span[text() = 'Afiliações']").click()
-time.sleep(3)
+# navegador.find_element(By.XPATH, "//a//span[text() = 'Afiliações']").click()
+# time.sleep(3)
 
-adquirentes = get_ini("cadastro_tef", "Adquirente").split(",")
+# adquirentes = get_ini("cadastro_tef", "Adquirente").split(",")
 
-for adquirente in adquirentes:
-    adquirente = adquirente.strip()
+# for adquirente in adquirentes:
+#     adquirente = adquirente.strip()
 
-    navegador.find_element(
-        By.XPATH, "//a[@title='Clique para incluir uma nova Aplicação']"
-    ).click()
-    time.sleep(3)
+#     navegador.find_element(
+#         By.XPATH, "//a[@title='Clique para incluir uma nova Aplicação']"
+#     ).click()
+#     time.sleep(3)
 
-    campo_adquirente = navegador.find_element(By.XPATH, "//input[@tabindex='143']")
-    campo_adquirente.send_keys(adquirente)
-    time.sleep(1)
-    campo_adquirente.send_keys(Keys.TAB)
+#     campo_adquirente = navegador.find_element(By.XPATH, "//input[@tabindex='143']")
+#     campo_adquirente.send_keys(adquirente)
+#     time.sleep(1)
+#     campo_adquirente.send_keys(Keys.TAB)
 
-    navegador.find_element(By.XPATH, "//input[@tabindex='141']").send_keys(
-        get_ini("cadastro_tef", f"{adquirente}_Afiliacao")
-    )
-    time.sleep(1)
-    navegador.find_element(By.XPATH, "//input[@tabindex='142']").send_keys(
-        get_ini("cadastro_tef", f"{adquirente}_Logico")
-    )
-    time.sleep(1)
+#     navegador.find_element(By.XPATH, "//input[@tabindex='141']").send_keys(
+#         get_ini("cadastro_tef", f"{adquirente}_Afiliacao")
+#     )
+#     time.sleep(1)
+#     navegador.find_element(By.XPATH, "//input[@tabindex='142']").send_keys(
+#         get_ini("cadastro_tef", f"{adquirente}_Logico")
+#     )
+#     time.sleep(1)
 
-    navegador.find_element(By.XPATH, "//a[@tabindex=146]").click()
-    time.sleep(3)
+#     navegador.find_element(By.XPATH, "//a[@tabindex=146]").click()
+#     time.sleep(3)
 
-    navegador.find_element(By.XPATH, "//a[@tabindex=0 and @role='button']//span[text()='Sim']").click()
-    time.sleep(3)
+#     navegador.find_element(By.XPATH, "//a[@tabindex=0 and @role='button']//span[text()='Sim']").click()
+#     time.sleep(3)
 
-navegador.find_element(By.XPATH, "//a[@tabindex=145 and @role='button']").click()
-time.sleep(3)
+# navegador.find_element(By.XPATH, "//a[@tabindex=145 and @role='button']").click()
+# time.sleep(3)
 
-# Cadastro de Aplicações
+# # Cadastro de Aplicações
 
-navegador.find_element(By.XPATH, "//a//span[text() = 'Aplicações Contratadas']").click()
-time.sleep(3)
+# navegador.find_element(By.XPATH, "//a//span[text() = 'Aplicações Contratadas']").click()
+# time.sleep(3)
 
-navegador.find_element(By.XPATH, "//a[@tabindex=145]//span[text() = 'Novo']").click()
-time.sleep(3)
+# navegador.find_element(By.XPATH, "//a[@tabindex=145]//span[text() = 'Novo']").click()
+# time.sleep(3)
 
-CNPJ_SH = navegador.find_element(By.XPATH, "//input[@tabindex=139]")
-CNPJ_SH.send_keys(get_ini("cadastro_tef", "CNPJ_SH"))
-CNPJ_SH.send_keys(Keys.TAB)
-time.sleep(3)
+# CNPJ_SH = navegador.find_element(By.XPATH, "//input[@tabindex=139]")
+# CNPJ_SH.send_keys(get_ini("cadastro_tef", "CNPJ_SH"))
+# CNPJ_SH.send_keys(Keys.TAB)
+# time.sleep(3)
 
-aplicacao = navegador.find_element(By.XPATH, "//input[@tabindex=141]")
-aplicacao.send_keys(Keys.ARROW_DOWN, Keys.ENTER)
-time.sleep(3)
+# aplicacao = navegador.find_element(By.XPATH, "//input[@tabindex=141]")
+# aplicacao.send_keys(Keys.ARROW_DOWN, Keys.ENTER)
+# time.sleep(3)
 
-QuantidadePDC = navegador.find_element(By.XPATH, "//input[@tabindex=142]")
-QuantidadePDC.clear()
-QuantidadePDC.send_keys(get_ini("cadastro_tef", "QuantidadePDC"))
-time.sleep(3)
+# QuantidadePDC = navegador.find_element(By.XPATH, "//input[@tabindex=142]")
+# QuantidadePDC.clear()
+# QuantidadePDC.send_keys(get_ini("cadastro_tef", "QuantidadePDC"))
+# time.sleep(3)
 
-navegador.find_element(By.XPATH, "//input[@tabindex=143]").send_keys(
-    get_ini("cadastro_tef", "Id_pedido")
-)
-time.sleep(3)
+# navegador.find_element(By.XPATH, "//input[@tabindex=143]").send_keys(
+#     get_ini("cadastro_tef", "Id_pedido")
+# )
+# time.sleep(3)
 
-navegador.find_element(By.XPATH, "//a[@tabindex=152]").click()
-time.sleep(3)
+# navegador.find_element(By.XPATH, "//a[@tabindex=152]").click()
+# time.sleep(3)
 
 
-PDCs = get_ini("cadastro_tef", "PDC").split(",")
-for pdc in PDCs:
-    pdc = pdc.strip()
-    PDC=navegador.find_element(By.XPATH, "//div[@role='alertdialog']//input")
-    PDC.clear()
-    time.sleep(1)
-    PDC.send_keys(pdc)
-    time.sleep(3)
+# PDCs = get_ini("cadastro_tef", "PDC").split(",")
+# for pdc in PDCs:
+#     pdc = pdc.strip()
+#     PDC=navegador.find_element(By.XPATH, "//div[@role='alertdialog']//input")
+#     PDC.clear()
+#     time.sleep(1)
+#     PDC.send_keys(pdc)
+#     time.sleep(3)
 
-    navegador.find_element(By.XPATH, "//a[@tabindex=0]//span[text()='OK']").click()
-    time.sleep(3)
+#     navegador.find_element(By.XPATH, "//a[@tabindex=0]//span[text()='OK']").click()
+#     time.sleep(3)
     
-navegador.find_element(By.XPATH, "//a[@tabindex=150]").click()
-time.sleep(3)
+# navegador.find_element(By.XPATH, "//a[@tabindex=150]").click()
+# time.sleep(3)
 
 # Cadastro de PDCs
 
@@ -162,6 +162,20 @@ for pdc_status in PDCs_Status:
     )
     ActionChains(navegador).double_click(elemento_pdc).perform()
     time.sleep(1)
+    
+    if get_ini("cadastro_tef", "Produto") == "Control Pay" or get_ini("cadastro_tef", "Produto") == "Windows":
+        navegador.find_element(By.XPATH, "//input[@tabindex=140]").send_keys(
+            get_ini("cadastro_tef", "Produto")
+        )
+    navegador.find_element(By.XPATH, "//input[@tabindex=141]").send_keys(
+        get_ini("cadastro_tef", f"{pdc_status}_Insalacao")
+    )
+    time.sleep(3)
+    
+    navegador.find_element(By.XPATH, "//input[@tabindex=142]").send_keys(
+        get_ini("cadastro_tef", f"{pdc_status}_Senha")
+    )
+    time.sleep(3)
 
     campo_status = navegador.find_element(By.XPATH, "//input[@tabindex=145]")
     campo_status.clear()
