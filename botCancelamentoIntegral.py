@@ -51,7 +51,7 @@ def Aprovado(navegador):
     TipoCancelamento.click()
     time.sleep(3)
 
-    TipoCancelamento.send_keys(Keys.ARROW_DOWN, Keys.ENTER)
+    navegador.find_element(By.XPATH, "//*[@id='tipoCancelamento']/option[2]").click()
     time.sleep(3)
 
     Proceguir = navegador.find_element(
@@ -101,6 +101,7 @@ def Aprovado(navegador):
 time.sleep(3)
 
 navegador.find_element(By.XPATH, "//a[@id='sidebar_main_toggle']").click()
+time.sleep(2)
 
 navegador.find_element(
     By.XPATH, "//ul[@id='treeview']//li[text()='Inventário']"
@@ -110,11 +111,11 @@ navegador.find_element(
     By.XPATH, "//a[contains(@href, 'inventario/consulta/personalizada-niveis')]"
 ).click()
 
-time.sleep(3)
+time.sleep(1.5)
 
 ConsultaCnpj = navegador.find_element(By.XPATH, "//*[@id='filter_cnpj_cpf']")
 ConsultaCnpj.send_keys(get_ini("dados", "CNPJ"))
-time.sleep(3)
+time.sleep(1)
 ConsultaCnpj.send_keys(Keys.ARROW_DOWN, Keys.ENTER)
 time.sleep(3)
 
