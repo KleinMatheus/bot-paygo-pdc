@@ -1,6 +1,7 @@
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.common.action_chains import ActionChains
+from selenium.common.exceptions import NoSuchElementException
 from util import *
 from resources import *
 import os, time
@@ -20,16 +21,20 @@ navegador.find_element(By.XPATH, "//input[@name='O1AA']").send_keys(
 time.sleep(3)
 
 try:
-    lbl_CNPJ = navegador.find_element(By.XPATH, f"//td//div[text()='{apenas_numeros(get_ini('cadastro_tef', 'CNPJ'))}']")
+    lbl_CNPJ = navegador.find_element(
+        By.XPATH,
+        f"//td//div[text()='{apenas_numeros(get_ini('cadastro_tef', 'CNPJ'))}']"
+    )
     if lbl_CNPJ.is_displayed():
-        pass
-except Exception as e:
-    # Cadastro de cliente
+        print("Cliente já cadastrado.")
+except NoSuchElementException:
+    print("CNPJ não encontrado. Realizando cadastro...")
+
     navegador.find_element(By.XPATH, "//a//span[text()='Novo']").click()
     time.sleep(3)
 
     navegador.find_element(By.XPATH, "//input[@tabindex=142]").send_keys(
-        get_ini("cadastro_tef", "CNPJ")
+        apenas_numeros(get_ini("cadastro_tef", "CNPJ"))
     )
     time.sleep(2)
 
@@ -48,14 +53,21 @@ except Exception as e:
     )
     time.sleep(2)
 
-    navegador.find_element(By.XPATH, "//input[@tabindex=157]").send_keys(
-        get_ini("cadastro_tef", "CelularCliente")
-    )
+    if get_ini("cadastro_tef", "CelularCliente").strip():
+        navegador.find_element(By.XPATH, "//input[@tabindex=157]").send_keys(
+            get_ini("cadastro_tef", "CelularCliente")
+        )
+    elif get_ini("cadastro_tef", "TelefoneCliente").strip():
+        navegador.find_element(By.XPATH, "//input[@tabindex=158]").send_keys(
+            get_ini("cadastro_tef", "TelefoneCliente")
+        )
+    else:
+        print("⚠️ Nenhum número de telefone informado.")
+
     time.sleep(2)
 
     navegador.find_element(By.XPATH, "//a[@tabindex=140]").click()
     time.sleep(3)
-
 
 # Cadastro de Adquirentes
 
