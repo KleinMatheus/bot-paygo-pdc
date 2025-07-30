@@ -4,10 +4,16 @@ from selenium.webdriver.common.action_chains import ActionChains
 from selenium.common.exceptions import NoSuchElementException
 from util import *
 from resources import *
-import os, time
+import time, sys
 
+logger = configurar_logger(nome_logger='cadastro_tef', nome_arquivo='Bot-Cadastro-TEF.log')
 
-navegador = conectar_e_logar_Sistema_TEF()
+try:
+    navegador = conectar_e_logar_Sistema_TEF()
+    logger.info("Iniciando cadastro no Sistema TEF...")
+except Exception as e:
+    logger.critical("Falha ao conectar ou logar no Sistema TEF.", exc_info=True)
+    sys.exit(1)
 
 navegador.find_element(By.XPATH, " //div[text()='Cadastros']").click()
 time.sleep(3)
@@ -27,8 +33,10 @@ try:
     )
     if lbl_CNPJ.is_displayed():
         print("Cliente já cadastrado.")
+        logger.info("Cliente já cadastrado no Sistema TEF.")
 except NoSuchElementException:
     print("CNPJ não encontrado. Realizando cadastro...")
+    logger.info(f"CNPJ {apenas_numeros(get_ini('cadastro_tef', 'CNPJ'))} não encontrado. Iniciando cadastro de novo cliente.")
 
     navegador.find_element(By.XPATH, "//a//span[text()='Novo']").click()
     time.sleep(3)
@@ -66,13 +74,23 @@ except NoSuchElementException:
 
     time.sleep(2)
 
-    navegador.find_element(By.XPATH, "//a[@tabindex=140]").click()
+    salvar = navegador.find_element(By.XPATH, "//a[@tabindex=140]").click()
     time.sleep(3)
 
+    try:
+        Alerta = navegador.find_element(By.XPATH, "//div[@role='alertdialog']")
+        if Alerta.is_displayed():
+            logger.critical("Erro ao realizar cadastro no Sistema TEF.", exc_info=True)
+            sys.exit(1)
+    except NoSuchElementException:
+        logger.info("Cadastro realizado com sucesso no Sistema TEF.")
+       
 # Cadastro de Adquirentes
 
 navegador.find_element(By.XPATH, "//a//span[text() = 'Afiliações']").click()
 time.sleep(3)
+
+logger.info("Iniciando cadastro de adquirentes no Sistema TEF.")
 
 adquirentes = get_ini("cadastro_tef", "Adquirente").split(",")
 
@@ -103,6 +121,7 @@ for adquirente in adquirentes:
 
     navegador.find_element(By.XPATH, "//a[@tabindex=0 and @role='button']//span[text()='Sim']").click()
     time.sleep(3)
+    logger.info(f"Adquirente {adquirente} cadastrado com sucesso no Sistema TEF.")
 
 navegador.find_element(By.XPATH, "//a[@tabindex=145 and @role='button']").click()
 time.sleep(3)
@@ -119,6 +138,7 @@ CNPJ_SH = navegador.find_element(By.XPATH, "//input[@tabindex=139]")
 CNPJ_SH.send_keys(get_ini("cadastro_tef", "CNPJ_SH"))
 CNPJ_SH.send_keys(Keys.TAB)
 time.sleep(3)
+logger.info("SH cadastrado com sucesso")
 
 aplicacao = navegador.find_element(By.XPATH, "//input[@tabindex=141]")
 aplicacao.send_keys(Keys.ARROW_DOWN, Keys.ENTER)
@@ -149,6 +169,7 @@ for pdc in PDCs:
 
     navegador.find_element(By.XPATH, "//a[@tabindex=0]//span[text()='OK']").click()
     time.sleep(3)
+    logger.info(f"PDC {pdc} cadastrado com sucesso no Sistema TEF.")
     
 navegador.find_element(By.XPATH, "//a[@tabindex=150]").click()
 time.sleep(3)
@@ -157,6 +178,8 @@ time.sleep(3)
 
 navegador.find_element(By.XPATH, "//a//span[text() = 'Pedidos PDC']").click()
 time.sleep(3)
+
+logger.info("Iniciando cadastro de status dos PDCs no Sistema TEF.")
 
 elemento_pedido = navegador.find_element(
     By.XPATH, f"//td//div[text()='{get_ini('cadastro_tef', 'Id_pedido')}']"
@@ -176,17 +199,18 @@ for pdc_status in PDCs_Status:
     time.sleep(1)
     
     if get_ini("cadastro_tef", "Produto") == "Control Pay" or get_ini("cadastro_tef", "Produto") == "Windows":
-        navegador.find_element(By.XPATH, "//input[@tabindex=140]").send_keys(
-            get_ini("cadastro_tef", "Produto")
-        )
         navegador.find_element(By.XPATH, "//input[@tabindex=141]").send_keys(
         get_ini("cadastro_tef", f"{pdc_status}_Insalacao")
         )
         time.sleep(3)
+        
+        logger.info(f"Instalação do PDC {pdc_status} cadastrada com sucesso.")
+        
         navegador.find_element(By.XPATH, "//input[@tabindex=142]").send_keys(
         get_ini("cadastro_tef", f"{pdc_status}_Senha")
         )
         time.sleep(3)
+        logger.info(f"Senha do PDC {pdc_status} cadastrada com sucesso.")
 
     campo_status = navegador.find_element(By.XPATH, "//input[@tabindex=145]")
     campo_status.clear()
@@ -195,7 +219,10 @@ for pdc_status in PDCs_Status:
     time.sleep(3)
     campo_status.send_keys(Keys.TAB)
     time.sleep(3)
+    logger.info(f"Status do PDC {pdc_status} atualizado para {get_ini('cadastro_tef', 'Status_PDC')} com sucesso.")
 
     navegador.find_element(By.XPATH, "//a[@tabindex=169]").click()
     time.sleep(3)
-
+    
+navegador.quit()
+logger.info("Cadastro do pedido concluído com sucesso.")
