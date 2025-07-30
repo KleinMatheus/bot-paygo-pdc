@@ -69,7 +69,9 @@ def Estabelecimento(navegador, get_ini):
     Apelido.send_keys(valor_razao)
     time.sleep(3)
 
-    verificar = navegador.find_element(By.XPATH, "//*[@id='passo_4_endereco_entrega_contato']")
+    verificar = navegador.find_element(
+        By.XPATH, "//*[@id='passo_4_endereco_entrega_contato']"
+    )
     if verificar.text.strip() == "":
         navegador.find_element(
             By.XPATH, "//*[@id='passo_4_adicionar_instalacao_contato_button']"
@@ -97,7 +99,8 @@ def Estabelecimento(navegador, get_ini):
         time.sleep(3)
 
         navegador.find_element(
-            By.XPATH, "//*[@id='formulario_cadastro_contato']/div/div/div[7]/div/div/button"
+            By.XPATH,
+            "//*[@id='formulario_cadastro_contato']/div/div/div[7]/div/div/button",
         ).click()
         time.sleep(5)
 
@@ -105,7 +108,7 @@ def Estabelecimento(navegador, get_ini):
             By.XPATH, "//*[@id='modal-pane-n1']/div/div/div[3]/button"
         ).click()
         time.sleep(3)
- 
+
 
 def Adquirente(navegador, get_ini):
     adquirentes = get_ini("dados", "Adquirente").split(
@@ -307,20 +310,19 @@ def Adquirente(navegador, get_ini):
                     f"Adquirente '{adquirente}' não reconhecida ou não mapeada!"
                 )
 
+
 def apenas_numeros(texto):
     return re.sub(r"\D", "", texto)
 
 
+def configurar_logger(nome_logger="bot", nome_arquivo="bot.log"):
+    log_format = (
+        "%(asctime)s - %(levelname)s - %(filename)s - %(funcName)s - %(message)s"
+    )
 
-def configurar_logger(nome_logger='bot', nome_arquivo='bot.log'):
-    log_format = '%(asctime)s - %(levelname)s - %(filename)s - %(funcName)s - %(message)s'
-    
     if not logging.getLogger(nome_logger).hasHandlers():
         logging.basicConfig(
-            filename=nome_arquivo,
-            filemode='a',
-            level=logging.INFO,
-            format=log_format
+            filename=nome_arquivo, filemode="a", level=logging.INFO, format=log_format
         )
-    
+
     return logging.getLogger(nome_logger)
