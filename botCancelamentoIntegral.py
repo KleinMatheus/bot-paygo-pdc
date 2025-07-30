@@ -1,90 +1,92 @@
-from util import conectar_e_logar
+from util import *
 from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.common.by import By
 from selenium.common.exceptions import NoSuchElementException, TimeoutException
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from resources import *
-from util import *
 import time
+import sys
 
+logger = configurar_logger('cancelamento_integral', 'Bot-Cancelamento-Integral.log')
 navegador = conectar_e_logar()
+logger.info("Conectado e logado com sucesso.")
+
 WAIT_TIME = 10
 wait = WebDriverWait(navegador, WAIT_TIME)
 
 def Cancelado(navegador):
-    Fechar = wait.until(EC.element_to_be_clickable((By.XPATH, "//*[@id='modal-pane-n1']/div/div/div[1]/button/span[1]")))
-    Fechar.click()
+    try:
+        Fechar = wait.until(EC.element_to_be_clickable((By.XPATH, "//*[@id='modal-pane-n1']/div/div/div[1]/button/span[1]")))
+        Fechar.click()
+        logger.info("Pedido cancelado, tentando outra vez...")
+    except Exception as e:
+        logger.error("Erro ao cancelar item atual.", exc_info=True)
 
 def Aprovado(navegador):
-    BTNoperacao = wait.until(EC.element_to_be_clickable((By.XPATH, "//button[contains(@class, 'dropdown-toggle') and @data-toggle='dropdown']")))
-    BTNoperacao.click()
+    try:
+        logger.info(f"Iniciando processo de cancelamento integral do CNPJ {get_ini('dados', 'CNPJ')}")
 
-    CancelarComplemento = wait.until(EC.element_to_be_clickable((By.XPATH, "//*[@id='option_cancelar_comps_button']")))
-    CancelarComplemento.click()
+        wait.until(EC.element_to_be_clickable((By.XPATH, "//li//button[@class = 'btn btn-default dropdown-toggle']"))).click()
+        wait.until(EC.element_to_be_clickable((By.XPATH, "//*[@id='option_cancelar_comps_button']"))).click()
 
-    CNPJCancelamento = wait.until(EC.visibility_of_element_located((By.XPATH, "//*[@id='filter_cnpj_cpf']")))
-    CNPJCancelamento.send_keys(get_ini("dados", "CNPJ"))
-    time.sleep(1)
-    CNPJCancelamento.send_keys(Keys.ARROW_DOWN, Keys.ENTER)
+        cnpj_input = wait.until(EC.visibility_of_element_located((By.XPATH, "//*[@id='filter_cnpj_cpf']")))
+        cnpj_input.send_keys(get_ini("dados", "CNPJ"))
+        time.sleep(1)
+        cnpj_input.send_keys(Keys.ARROW_DOWN, Keys.ENTER)
 
-    produto = wait.until(EC.element_to_be_clickable((By.XPATH, "//*[@id='ID_Produto']")))
-    produto.click()
-    time.sleep(1)
-    produto.send_keys(Keys.ARROW_DOWN, Keys.ENTER)
+        produto = wait.until(EC.element_to_be_clickable((By.XPATH, "//*[@id='ID_Produto']")))
+        produto.click()
+        time.sleep(2)
+        produto.send_keys(Keys.ARROW_DOWN, Keys.ENTER)
 
-    TipoCancelamento = wait.until(EC.element_to_be_clickable((By.XPATH, "//*[@id='tipoCancelamento']")))
-    TipoCancelamento.click()
+        wait.until(EC.element_to_be_clickable((By.XPATH, "//*[@id='tipoCancelamento']"))).click()
+        wait.until(EC.element_to_be_clickable((By.XPATH, "//*[@id='tipoCancelamento']/option[2]"))).click()
 
-    wait.until(EC.element_to_be_clickable((By.XPATH, "//*[@id='tipoCancelamento']/option[2]"))).click()
+        wait.until(EC.element_to_be_clickable((By.XPATH, "//a[@name='button-avancar' and @rel='#form_cancelamento']"))).click()
+        time.sleep(1)
 
-    Proceguir = wait.until(EC.element_to_be_clickable((By.XPATH, "//a[@name='button-avancar' and @rel='#form_cancelamento']")))
-    Proceguir.click()
-    time.sleep(1)
+        wait.until(EC.element_to_be_clickable((By.XPATH, "//*[@id='chkTodos']"))).click()
+        wait.until(EC.element_to_be_clickable((By.XPATH, "//a[@name='button-avancar' and @rel='#form_passo_2']"))).click()
 
-    ClickTodos = wait.until(EC.element_to_be_clickable((By.XPATH, "//*[@id='chkTodos']")))
-    ClickTodos.click()
+        motivo = wait.until(EC.element_to_be_clickable((By.XPATH, "//*[@id='ID_MotivoCancelamento']")))
+        motivo.click()
 
-    Proceguir2 = wait.until(EC.element_to_be_clickable((By.XPATH, "//a[@name='button-avancar' and @rel='#form_passo_2']")))
-    Proceguir2.click()
+        opcao = wait.until(EC.element_to_be_clickable((By.XPATH, f"//select[@id='ID_MotivoCancelamento']/option[text()='{get_ini('dados', 'MotivoCancelamento')}']")))
+        opcao.click()
 
-    MotivoCancelamento = wait.until(EC.element_to_be_clickable((By.XPATH, "//*[@id='ID_MotivoCancelamento']")))
-    MotivoCancelamento.click()
+        data_input = wait.until(EC.visibility_of_element_located((By.XPATH, "//*[@id='DataCancelamentoAgendamento']")))
+        data_input.click()
+        navegador.execute_script("arguments[0].value = '';", data_input)
+        data_input.send_keys(get_ini("dados", "DataCancelamento"))
+        data_input.send_keys(Keys.ENTER)
+        logger.info(f"Data de cancelamento definida: {get_ini('dados', 'DataCancelamento')}")
 
-    OpcaoMotivo = wait.until(EC.element_to_be_clickable((By.XPATH, f"//select[@id='ID_MotivoCancelamento']/option[text()='{get_ini('dados', 'MotivoCancelamento')}']")))
-    OpcaoMotivo.click()
+        wait.until(EC.element_to_be_clickable((By.XPATH, "//*[@id='confirmar_solicitacao']"))).click()
+        logger.info("Cancelamento concluído com sucesso!")
 
-    DataCancelamento = wait.until(EC.visibility_of_element_located((By.XPATH, "//*[@id='DataCancelamentoAgendamento']")))
-    DataCancelamento.click()
-    navegador.execute_script("arguments[0].value = '';", DataCancelamento)
-    DataCancelamento.send_keys(get_ini("dados", "DataCancelamento"))
-    DataCancelamento.send_keys(Keys.ENTER)
-
-    botaoConcluir = wait.until(EC.element_to_be_clickable((By.XPATH, "//*[@id='confirmar_solicitacao']")))
-    botaoConcluir.click()
-
-    print("Cancelamento concluído com sucesso!")
+    except Exception as e:
+        logger.error("Erro durante o processo de cancelamento.", exc_info=True)
+        raise
 
 try:
+    logger.info("Iniciando navegação até tela de inventário.")
     wait.until(EC.element_to_be_clickable((By.XPATH, "//a[@id='sidebar_main_toggle']"))).click()
-
     wait.until(EC.element_to_be_clickable((By.XPATH, "//ul[@id='treeview']//li[text()='Inventário']"))).click()
     wait.until(EC.element_to_be_clickable((By.XPATH, "//ul[@id='treeview']//li[text()='Consulta']"))).click()
     wait.until(EC.element_to_be_clickable((By.XPATH, "//a[contains(@href, 'inventario/consulta/personalizada-niveis')]"))).click()
 
-    ConsultaCnpj = wait.until(EC.visibility_of_element_located((By.XPATH, "//*[@id='filter_cnpj_cpf']")))
-    ConsultaCnpj.send_keys(get_ini("dados", "CNPJ"))
+    consulta = wait.until(EC.visibility_of_element_located((By.XPATH, "//*[@id='filter_cnpj_cpf']")))
+    consulta.send_keys(get_ini("dados", "CNPJ"))
     time.sleep(1)
-    ConsultaCnpj.send_keys(Keys.ARROW_DOWN, Keys.ENTER)
+    consulta.send_keys(Keys.ARROW_DOWN, Keys.ENTER)
     time.sleep(2)
 
     try:
         WebDriverWait(navegador, 3).until(EC.visibility_of_element_located((By.XPATH, "//*[@id='modal-pane-n1-body']")))
         Aprovado(navegador)
-        navegador.quit()
-        exit()
     except TimeoutException:
-        pass
+        logger.info("Nenhum inventário aprovado direto no popup. Verificando lista.")
 
     index = 1
     while True:
@@ -95,6 +97,7 @@ try:
             elemento_status = wait.until(EC.visibility_of_element_located((By.XPATH, "//li[contains(@class, 'list-group-item') and contains(., 'Status do inventário')]")))
             texto = elemento_status.text.strip()
             status = texto.split(":")[-1].replace('"', "").strip().lower()
+            logger.info(f"Status do inventário encontrado: {status}")
 
             if status == "cancelado":
                 Cancelado(navegador)
@@ -103,16 +106,21 @@ try:
                 Aprovado(navegador)
                 break
             else:
-                print(f"Status desconhecido: {status}, pulando...")
+                logger.warning(f"Status desconhecido: {status}. Pulando...")
                 Cancelado(navegador)
                 index += 1
 
         except TimeoutException:
-            print("Não foram encontrados mais itens na lista.")
+            logger.info("Não foram encontrados mais itens na lista.")
             break
         except NoSuchElementException:
-            print("Busca finalizada (NoSuchElementException).")
+            logger.info("Busca finalizada (NoSuchElementException).")
             break
+
+except Exception as e:
+    logger.error("Erro inesperado no fluxo principal.", exc_info=True)
+    sys.exit(1)
 
 finally:
     navegador.quit()
+    logger.info("Navegador encerrado.")
