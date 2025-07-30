@@ -3,7 +3,7 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import Select
 import re
 from dotenv import load_dotenv
-import os, time
+import os, time, logging
 
 
 def conectar_e_logar():
@@ -309,3 +309,18 @@ def Adquirente(navegador, get_ini):
 
 def apenas_numeros(texto):
     return re.sub(r"\D", "", texto)
+
+
+
+def configurar_logger(nome_logger='bot', nome_arquivo='bot.log'):
+    log_format = '%(asctime)s - %(levelname)s - %(filename)s - %(funcName)s - %(message)s'
+    
+    if not logging.getLogger(nome_logger).hasHandlers():
+        logging.basicConfig(
+            filename=nome_arquivo,
+            filemode='a',
+            level=logging.INFO,
+            format=log_format
+        )
+    
+    return logging.getLogger(nome_logger)
