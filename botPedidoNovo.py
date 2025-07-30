@@ -3,9 +3,17 @@ from selenium.webdriver.support.ui import Select, WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from resources import *
 from util import *
-import time
+import time, logging
+
+log_format = '%(asctime)s:%(levelname)s:%(filename)s:%(message)s'
+
+logging.basicConfig(filename='Bot-Pedido-Novo.log',
+                    filemode='a',
+                    level=logging.DEBUG,
+                    format=log_format)
 
 navegador = conectar_e_logar()
+logging.info("Conectado e logado com sucesso.")
 WAIT = WebDriverWait(navegador, 10)
 
 def esperar_e_encontrar(by, value):
@@ -16,10 +24,12 @@ def esperar_e_encontrar(by, value):
 def DLL(navegador):
     esperar_e_encontrar(By.XPATH, "//*[@id='produto_div']/div[1]/a").click()
     esperar_e_encontrar(By.XPATH, "//a[@name='button-avancar' and @rel='#form_passo_2']").click()
+    logging.info("Pedido DLL iniciado.")
 
     select_element = esperar_e_encontrar(By.ID, "passo_3_quantidade_produto")
     Select(select_element).select_by_value(get_ini("dados", "QuantidadePDC"))
     time.sleep(1)
+    logging.info(f"Quantidade de PDC selecionada: {get_ini('dados', 'QuantidadePDC')}")
 
     for i in range(int(get_ini("dados", "QuantidadePDC"))):
         select_element = esperar_e_encontrar(By.ID, f"passo_3_grid_sub_produtos_complemento{i}")
@@ -35,10 +45,12 @@ def DLL(navegador):
 def ControlPay(navegador, get_ini):
     esperar_e_encontrar(By.XPATH, "//*[@id='produto_div']/div[2]/a").click()
     esperar_e_encontrar(By.XPATH, "//a[@name='button-avancar' and @rel='#form_passo_2']").click()
+    logging.info("Pedido Control Pay iniciado.")
 
     select_element = esperar_e_encontrar(By.ID, "passo_3_quantidade_produto")
     Select(select_element).select_by_value(get_ini("dados", "QuantidadePDC"))
-    time.sleep(1)
+    time.sleep(2)
+    logging.info(f"Quantidade de PDC selecionada: {get_ini('dados', 'QuantidadePDC')}")
 
     for i in range(int(get_ini("dados", "QuantidadePDC"))):
         select_element = esperar_e_encontrar(By.ID, f"passo_3_grid_sub_produtos_complemento{i}")
@@ -54,10 +66,12 @@ def ControlPay(navegador, get_ini):
 def Android(navegador, get_ini):
     esperar_e_encontrar(By.XPATH, "//*[@id='produto_div']/div[1]/a").click()
     esperar_e_encontrar(By.XPATH, "//a[@name='button-avancar' and @rel='#form_passo_2']").click()
+    logging.info("Pedido Android iniciado.")
 
     select_element = esperar_e_encontrar(By.ID, "passo_3_quantidade_produto")
     Select(select_element).select_by_value(get_ini("dados", "QuantidadePDC"))
     time.sleep(1)
+    logging.info(f"Quantidade de PDC selecionada: {get_ini('dados', 'QuantidadePDC')}")
 
     for i in range(int(get_ini("dados", "QuantidadePDC"))):
         select_element = esperar_e_encontrar(By.ID, f"passo_3_grid_sub_produtos_complemento{i}")
@@ -73,10 +87,12 @@ def Android(navegador, get_ini):
 def Windows(navegador, get_ini):
     esperar_e_encontrar(By.XPATH, "//*[@id='produto_div']/div[2]/a").click()
     esperar_e_encontrar(By.XPATH, "//a[@name='button-avancar' and @rel='#form_passo_2']").click()
+    logging.info("Pedido Windows iniciado.")
 
     select_element = esperar_e_encontrar(By.ID, "passo_3_quantidade_produto")
     Select(select_element).select_by_value(get_ini("dados", "QuantidadePDC"))
     time.sleep(1)
+    logging.info(f"Quantidade de PDC selecionada: {get_ini('dados', 'QuantidadePDC')}")
 
     for i in range(int(get_ini("dados", "QuantidadePDC"))):
         select_element = esperar_e_encontrar(By.ID, f"passo_3_grid_sub_produtos_complemento{i}")
@@ -92,10 +108,12 @@ def Windows(navegador, get_ini):
 def Smart_Pos(navegador, get_ini):
     esperar_e_encontrar(By.XPATH, "//*[@id='produto_div']/div[3]/a").click()
     esperar_e_encontrar(By.XPATH, "//a[@name='button-avancar' and @rel='#form_passo_2']").click()
+    logging.info("Pedido Smart Pos iniciado.")
 
     select_element = esperar_e_encontrar(By.ID, "passo_3_quantidade_produto")
     Select(select_element).select_by_value(get_ini("dados", "QuantidadePDC"))
     time.sleep(1)
+    logging.info(f"Quantidade de PDC selecionada: {get_ini('dados', 'QuantidadePDC')}")
 
     for i in range(int(get_ini("dados", "QuantidadePDC"))):
         select_element = esperar_e_encontrar(By.ID, f"passo_3_grid_sub_produtos_complemento{i}")
@@ -147,3 +165,4 @@ time.sleep(3)
 
 navegador.find_element(By.XPATH, "//*[@id='finalizar_pedido_enviar']").click()
 time.sleep(5)
+logging.info("Pedido enviado com sucesso.")
