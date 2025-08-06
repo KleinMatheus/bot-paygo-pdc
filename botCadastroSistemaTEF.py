@@ -95,7 +95,8 @@ logger.info("Iniciando cadastro de adquirentes no Sistema TEF.")
 adquirentes = get_ini("cadastro_tef", "Adquirente").split(",")
 
 for adquirente in adquirentes:
-    adquirente = adquirente.strip()
+    nome_exibido = adquirente.strip()                       
+    nome_ini = nome_exibido.lower().replace(" ", "_")       
 
     navegador.find_element(
         By.XPATH, "//a[@title='Clique para incluir uma nova Aplicação']"
@@ -103,17 +104,15 @@ for adquirente in adquirentes:
     time.sleep(3)
 
     campo_adquirente = navegador.find_element(By.XPATH, "//input[@tabindex='143']")
-    campo_adquirente.send_keys(adquirente)
+    campo_adquirente.send_keys(nome_exibido)                
     time.sleep(1)
     campo_adquirente.send_keys(Keys.TAB)
 
-    navegador.find_element(By.XPATH, "//input[@tabindex='141']").send_keys(
-        get_ini("cadastro_tef", f"{adquirente}_Afiliacao")
-    )
+    afiliacao = get_ini("cadastro_tef", f"{nome_ini}_afiliacao")  
+    logico = get_ini("cadastro_tef", f"{nome_ini}_logico")        
+    navegador.find_element(By.XPATH, "//input[@tabindex='141']").send_keys(afiliacao)
     time.sleep(1)
-    navegador.find_element(By.XPATH, "//input[@tabindex='142']").send_keys(
-        get_ini("cadastro_tef", f"{adquirente}_Logico")
-    )
+    navegador.find_element(By.XPATH, "//input[@tabindex='142']").send_keys(logico)
     time.sleep(1)
 
     navegador.find_element(By.XPATH, "//a[@tabindex=146]").click()
@@ -121,10 +120,12 @@ for adquirente in adquirentes:
 
     navegador.find_element(By.XPATH, "//a[@tabindex=0 and @role='button']//span[text()='Sim']").click()
     time.sleep(3)
-    logger.info(f"Adquirente {adquirente} cadastrado com sucesso no Sistema TEF.")
+
+    logger.info(f"Adquirente {nome_exibido} cadastrado com sucesso no Sistema TEF.")
 
 navegador.find_element(By.XPATH, "//a[@tabindex=145 and @role='button']").click()
 time.sleep(3)
+
 
 # Cadastro de Aplicações
 
