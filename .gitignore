@@ -2,3 +2,4 @@
 cliente.ini
 .env
 __pycache__/
+*.log
