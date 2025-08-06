@@ -34,9 +34,9 @@ def DLL(navegador):
 
     for i in range(int(quantidade)):
         Select(esperar_e_encontrar(By.ID, f"passo_3_grid_sub_produtos_complemento{i}")).select_by_visible_text("PayGo Dedicado Cliente Windows")
-        time.sleep(1)
+        time.sleep(2)
         Select(esperar_e_encontrar(By.ID, f"passo_3_grid_sub_produtos_atributo{i}")).select_by_visible_text("PINPad OUTROS - Cliente ou empresa de terceiro")
-        time.sleep(1)
+        time.sleep(2)
 
     esperar_e_encontrar(By.XPATH, "//a[@name='button-avancar' and @rel='#form_passo_3']").click()
     
@@ -165,8 +165,8 @@ try:
     time.sleep(2)
 
     logger.info("Finalizando pedido...")
-    esperar_e_encontrar(By.XPATH, "//*[@id='finalizar_pedido_enviar']").click()
-    time.sleep(2)
+    esperar_e_encontrar(By.XPATH, "//form//button[contains(normalize-space(), 'Gravar e enviar')]").click()
+    time.sleep(2.5)
     logger.info("Pedido enviado com sucesso.")
 
 except Exception as e:
