@@ -32,7 +32,7 @@ def Aprovado(navegador):
 
         cnpj_input = wait.until(EC.visibility_of_element_located((By.XPATH, "//*[@id='filter_cnpj_cpf']")))
         cnpj_input.send_keys(get_ini("dados", "CNPJ"))
-        time.sleep(1)
+        time.sleep(2)
         cnpj_input.send_keys(Keys.ARROW_DOWN, Keys.ENTER)
 
         produto = wait.until(EC.element_to_be_clickable((By.XPATH, "//*[@id='ID_Produto']")))
@@ -78,7 +78,7 @@ try:
 
     consulta = wait.until(EC.visibility_of_element_located((By.XPATH, "//*[@id='filter_cnpj_cpf']")))
     consulta.send_keys(get_ini("dados", "CNPJ"))
-    time.sleep(1)
+    time.sleep(2)
     consulta.send_keys(Keys.ARROW_DOWN, Keys.ENTER)
     time.sleep(2)
 
