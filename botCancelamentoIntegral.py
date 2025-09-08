@@ -34,17 +34,22 @@ def Aprovado(navegador):
         cnpj_input.send_keys(get_ini("dados", "CNPJ"))
         time.sleep(2)
         cnpj_input.send_keys(Keys.ARROW_DOWN, Keys.ENTER)
+        time.sleep(2)
 
         produto = wait.until(EC.element_to_be_clickable((By.XPATH, "//*[@id='ID_Produto']")))
         produto.click()
         time.sleep(2)
         produto.send_keys(Keys.ARROW_DOWN, Keys.ENTER)
+        time.sleep(2)
+
 
         wait.until(EC.element_to_be_clickable((By.XPATH, "//*[@id='tipoCancelamento']"))).click()
         wait.until(EC.element_to_be_clickable((By.XPATH, "//*[@id='tipoCancelamento']/option[2]"))).click()
+        time.sleep(2)
+
 
         wait.until(EC.element_to_be_clickable((By.XPATH, "//a[@name='button-avancar' and @rel='#form_cancelamento']"))).click()
-        time.sleep(1)
+        time.sleep(2)
 
         wait.until(EC.element_to_be_clickable((By.XPATH, "//*[@id='chkTodos']"))).click()
         wait.until(EC.element_to_be_clickable((By.XPATH, "//a[@name='button-avancar' and @rel='#form_passo_2']"))).click()
