@@ -43,10 +43,11 @@ def iniciar_cancelamento_parcial():
     
     wait.until(EC.element_to_be_clickable((By.XPATH, "//li//button[@class = 'btn btn-default dropdown-toggle']"))).click()
     wait.until(EC.element_to_be_clickable((By.XPATH, "//*[@id='option_cancelar_comps_button']"))).click()
+    time.sleep(2)
 
     cnpj_input = wait.until(EC.visibility_of_element_located((By.XPATH, "//*[@id='filter_cnpj_cpf']")))
     cnpj_input.send_keys(get_ini("dados", "CNPJ"))
-    time.sleep(1)
+    time.sleep(1.5)
     cnpj_input.send_keys(Keys.DOWN, Keys.ENTER)
     
     produto = wait.until(EC.element_to_be_clickable((By.ID, "ID_Produto")))
@@ -73,12 +74,15 @@ def iniciar_cancelamento_parcial():
             continue
     
     wait.until(EC.element_to_be_clickable((By.XPATH, "//a[@name='button-avancar' and @rel='#form_passo_2']"))).click()
+    time.sleep(1.5)
     
     motivo = wait.until(EC.element_to_be_clickable((By.XPATH, "//*[@id='ID_MotivoCancelamento']")))
     motivo.click()
+    time.sleep(1.5)
     
     opcao = wait.until(EC.element_to_be_clickable((By.XPATH, f"//select[@id='ID_MotivoCancelamento']/option[text()='{get_ini('dados', 'MotivoCancelamento')}']")))
     opcao.click()
+    time.sleep(1.5)
     
     data_input = wait.until(EC.visibility_of_element_located((By.XPATH, "//*[@id='DataCancelamentoAgendamento']")))
     data_input.click()
@@ -103,7 +107,7 @@ consulta.send_keys(Keys.DOWN, Keys.ENTER)
 time.sleep(2)
 
 try:
-    WebDriverWait(navegador, 3).until(EC.visibility_of_element_located((By.XPATH, "//*[@id='modal-pane-n1-body']")))
+    WebDriverWait(navegador, 10).until(EC.element_to_be_clickable((By.XPATH, "//*[@id='modal-pane-n1-body']")))
     logger.info(f"ID {get_ini('dados', 'Id_pedido')} encontrado diretamente no popup.")
     if verificar_ID(navegador):
         iniciar_cancelamento_parcial()
@@ -124,3 +128,6 @@ except TimeoutException:
         except (TimeoutException, NoSuchElementException) as e:
             logger.warning(f"Não foi possível clicar no botão de índice {i}: {e}")
             continue
+        
+        
+        
