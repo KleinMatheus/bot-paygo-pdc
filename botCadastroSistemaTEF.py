@@ -332,7 +332,7 @@ for pdc_status in PDCs_Status:
         f"Status do PDC {pdc_status} atualizado para {get_ini('cadastro_tef', 'Status_PDC')} com sucesso."
     )
 
-    navegador.find_element(By.XPATH, "//a[@tabindex=169]").click()
+    navegador.find_element(By.XPATH, "//a[@tabindex=170]").click()
     time.sleep(3)
 
 navegador.quit()
