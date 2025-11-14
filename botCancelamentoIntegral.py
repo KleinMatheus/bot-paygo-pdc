@@ -69,6 +69,7 @@ def Aprovado(navegador):
 
         wait.until(EC.element_to_be_clickable((By.XPATH, "//*[@id='confirmar_solicitacao']"))).click()
         logger.info("Cancelamento concluído com sucesso!")
+        time.sleep(2)
 
     except Exception as e:
         logger.error("Erro durante o processo de cancelamento.", exc_info=True)
@@ -77,9 +78,13 @@ def Aprovado(navegador):
 try:
     logger.info("Iniciando navegação até tela de inventário.")
     wait.until(EC.element_to_be_clickable((By.XPATH, "//a[@id='sidebar_main_toggle']"))).click()
+    time.sleep(1)
     wait.until(EC.element_to_be_clickable((By.XPATH, "//ul[@id='treeview']//li[text()='Inventário']"))).click()
+    time.sleep(1)
     wait.until(EC.element_to_be_clickable((By.XPATH, "//ul[@id='treeview']//li[text()='Consulta']"))).click()
+    time.sleep(1)
     wait.until(EC.element_to_be_clickable((By.XPATH, "//a[contains(@href, 'inventario/consulta/personalizada-niveis')]"))).click()
+    time.sleep(1)
 
     consulta = wait.until(EC.visibility_of_element_located((By.XPATH, "//*[@id='filter_cnpj_cpf']")))
     consulta.send_keys(get_ini("dados", "CNPJ"))
@@ -89,6 +94,7 @@ try:
 
     try:
         WebDriverWait(navegador, 3).until(EC.visibility_of_element_located((By.XPATH, "//*[@id='modal-pane-n1-body']")))
+        time.sleep(1)
         Aprovado(navegador)
     except TimeoutException:
         logger.info("Nenhum inventário aprovado direto no popup. Verificando lista.")
