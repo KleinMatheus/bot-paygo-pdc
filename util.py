@@ -269,6 +269,13 @@ def Adquirente(navegador, get_ini):
                     ], "Sipag")
                 except NoSuchElementException:
                     logger.warning("Linha do Sipag não encontrada. Pulando preenchimento...")
+                    
+            case "C6 Pay":
+                clicar_adquirente(navegador, "//img[contains(@src, 'C6Pay.png')]", "C6 Pay")
+                try:
+                    linha = navegador.find_element(By.XPATH, "//tr[@role='row' and contains(., 'C6PAY')]")
+                except NoSuchElementException:
+                    logger.warning("Linha do C6 Pay não encontrada. Pulando preenchimento...")
 
             case _:
                 raise Exception(f"Adquirente '{adquirente}' não reconhecida ou não mapeada!")
